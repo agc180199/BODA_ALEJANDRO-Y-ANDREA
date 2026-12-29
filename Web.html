@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Boda de Alejandro & Andrea — 15 de Mayo de 2027</title>
+    
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary: #4A5D4E;
+            --primary-light: #7A8F7E;
+            --primary-bg: #F4F6F4;
+            --accent: #C5A059;
+            --accent-light: #E8D3A7;
+            --text-dark: #2C352E;
+            --text-muted: #667067;
+            --white: #FFFFFF;
+            --card-shadow: 0 15px 35px rgba(74, 93, 78, 0.08);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--primary-bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body.locked {
+            overflow: hidden;
+            height: 100vh;
+            height: 100svh;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* ==========================================================
+           PORTADA TIPO TRÍPTICO (APERTURA EN DOS HOJAS)
+           ========================================================== */
+        .triptych-cover {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            pointer-events: auto;
+        }
+
+        .triptych-cover.opened {
+            pointer-events: none;
+        }
+
+        .triptych-panel {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background-color: #2C352E;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25)), url('PORTADA.PNG');
+            background-size: 200% 100%;
+            background-repeat: no-repeat;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .triptych-panel.left {
+            left: 0;
+            background-position: left center;
+            border-right: 1px solid rgba(197, 160, 89, 0.4);
+        }
+
+        .triptych-panel.right {
+            right: 0;
+            background-position: right center;
+            border-left: 1px solid rgba(197, 160, 89, 0.4);
+        }
+
+        .triptych-cover.opened .triptych-panel.left {
+            transform: translateX(-100%);
+        }
+
+        .triptych-cover.opened .triptych-panel.right {
+            transform: translateX(100%);
+        }
+
+        .triptych-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 36px 26px;
+            max-width: 440px;
+            width: 88%;
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1.5px solid var(--accent);
+            border-radius: 22px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .triptych-cover.opened .triptych-content {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .intro-subtitle {
+            font-size: 0.78rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .intro-names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.4rem, 8.5vw, 3.5rem);
+            font-weight: 400;
+            color: var(--text-dark);
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .intro-names span {
+            font-style: italic;
+            color: var(--accent);
+            font-weight: 300;
+        }
+
+        .intro-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+        }
+
+        .intro-btn {
+            background: var(--accent);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(197, 160, 89, 0.35);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .intro-btn:hover {
+            background: #b38e47;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section adaptable */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(244, 246, 244, 0.8), rgba(244, 246, 244, 0.9)),
+                        url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=1920') center/cover no-repeat;
+            padding: 40px 15px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.85rem, 2vw, 1.1rem);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-size: clamp(2.4rem, 7.5vw, 4.8rem);
+            font-weight: 400;
+            color: var(--text-dark);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            font-style: italic;
+            color: var(--accent);
+            font-weight: 300;
+        }
+
+        .couple-photo-wrapper {
+            max-width: 320px;
+            width: 82%;
+            margin: 0 auto 22px auto;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            background: var(--white);
+        }
+
+        .couple-photo-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-date {
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            color: var(--text-muted);
+            margin-bottom: 22px;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 2px;
+        }
+
+        /* Contador Adaptable */
+        .countdown-container {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 18px 24px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(197, 160, 89, 0.15);
+            border: 1.5px solid var(--accent);
+            margin-top: 10px;
+            max-width: 100%;
+        }
+
+        .countdown-days-only .number {
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .countdown-days-only .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .calendar-links {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .calendar-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: var(--white);
+        }
+
+        .calendar-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .calendar-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Navigation */
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 62px;
+            padding: 8px 16px;
+            gap: 10px;
+        }
+
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            list-style: none;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.74rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            font-weight: 500;
+            padding: 4px 2px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        section {
+            padding: 60px 0;
+            scroll-margin-top: 70px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 36px;
+            padding: 0 10px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(2.1rem, 5vw, 3.2rem);
+            color: var(--primary);
+            margin-bottom: 6px;
+            line-height: 1.15;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ==========================================================
+           PROGRAMA / ITINERARIO ASIMÉTRICO OPTIMIZADO PARA MÓVIL
+           ========================================================== */
+        .asymmetric-program {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 4px;
+        }
+
+        .asymmetric-program::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            background-image: linear-gradient(to bottom, var(--accent) 50%, transparent 50%);
+            background-size: 3px 14px;
+            z-index: 1;
+        }
+
+        .asym-card {
+            position: relative;
+            z-index: 2;
+            background: var(--white);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .asym-card.reverse {
+            grid-template-columns: 1fr 1.2fr;
+        }
+
+        .asym-card.bus-compact {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            grid-template-columns: 180px 1fr;
+            background: linear-gradient(135deg, #FFFFFF, #FBF8F2);
+            border: 1.5px dashed var(--accent);
+        }
+
+        .asym-img-container {
+            width: 100%;
+            height: 260px;
+            background: #FAFAFA;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bus-compact .asym-img-container {
+            height: 160px;
+            background: #FFF;
+        }
+
+        .asym-img-container img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .asym-img-container img.contain {
+            object-fit: contain;
+            padding: 15px;
+        }
+
+        .asym-img-container img.cover {
+            object-fit: cover;
+        }
+
+        .asym-body {
+            padding: 25px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .asym-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary-bg);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .asym-time svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .asym-title {
+            font-size: clamp(1.6rem, 4vw, 2rem);
+            color: var(--text-dark);
+            margin-bottom: 4px;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.2;
+        }
+
+        .asym-location-name {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.76rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Recomendaciones Interactivas con Pestañas (Tabs) */
+        .recommendations-section {
+            background: var(--white);
+            padding: 65px 0;
+            border-top: 1px solid rgba(197, 160, 89, 0.2);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .tabs-container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--primary-bg);
+            border: 1.5px solid rgba(197, 160, 89, 0.3);
+            color: var(--text-muted);
+            padding: 11px 20px;
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+            box-shadow: 0 6px 15px rgba(74, 93, 78, 0.2);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeInTab 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInTab {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .rec-grid-interactive {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .rec-grid-single {
+            display: grid;
+            grid-template-columns: 1fr;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .rec-item-card {
+            background: var(--primary-bg);
+            border-radius: 14px;
+            padding: 22px 20px;
+            border: 1px solid rgba(197, 160, 89, 0.25);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .rec-item-card.featured {
+            text-align: center;
+            align-items: center;
+            gap: 14px;
+            padding: 28px 22px;
+        }
+
+        .rec-item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .rec-item-desc {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Formulario RSVP */
+        .rsvp-section {
+            background: linear-gradient(rgba(74, 93, 78, 0.94), rgba(74, 93, 78, 0.94)),
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1920') center/cover no-repeat;
+            background-attachment: fixed;
+            color: var(--white);
+            text-align: center;
+            padding: 65px 15px;
+        }
+
+        .rsvp-section h2 {
+            color: var(--white);
+            font-size: clamp(2.1rem, 5vw, 3.5rem);
+            margin-bottom: 8px;
+            line-height: 1.15;
+        }
+
+        .rsvp-section p {
+            font-size: 0.9rem;
+            padding: 0 8px;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        .rsvp-form-card {
+            background: var(--white);
+            max-width: 600px;
+            margin: 25px auto 0;
+            padding: 36px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            color: var(--text-dark);
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            color: var(--primary);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #DCDCDC;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px; /* Evita zoom automático en iPhone */
+            outline: none;
+            background: var(--white);
+            color: var(--text-dark);
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .form-group select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234A5D4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 38px;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.2);
+        }
+
+        .btn-gold {
+            background: var(--accent);
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 14px 24px;
+            border-radius: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            width: 100%;
+            margin-top: 10px;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-gold:hover {
+            background: #b38e47;
+            transform: translateY(-2px);
+        }
+
+        #form-status {
+            margin-top: 14px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.88rem;
+        }
+
+        /* Sección de Regalos */
+        .gift-section {
+            background-color: var(--white);
+            padding: 60px 15px;
+            text-align: center;
+            border-top: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .gift-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--primary-bg);
+            padding: 36px 28px;
+            border-radius: 20px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .iban-box {
+            display: block;
+            background: var(--white);
+            padding: 24px 16px;
+            border-radius: 12px;
+            border: 1.5px dashed var(--accent);
+        }
+
+        .iban-box .iban-number {
+            font-family: monospace;
+            font-size: clamp(0.95rem, 3.2vw, 1.3rem);
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: 1px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+            word-break: break-word;
+        }
+
+        .thank-you-img-wrapper {
+            max-width: 180px;
+            width: 75%;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        }
+
+        .thank-you-img-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .thank-you-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 3.8vw, 1.9rem);
+            font-style: italic;
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            background: #1F2620;
+            color: var(--white);
+            padding: 35px 15px;
+            text-align: center;
+        }
+
+        .footer-names {
+            font-size: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 6px;
+            color: var(--accent);
+        }
+
+        .footer-date {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ==========================================================
+           AJUSTES ESPECÍFICOS PARA MÓVIL Y TABLET
+           ========================================================== */
+        @media (max-width: 768px) {
+            section {
+                padding: 48px 0;
+            }
+
+            .asymmetric-program::before {
+                display: none;
+            }
+
+            .asym-card,
+            .asym-card.reverse,
+            .asym-card.bus-compact {
+                grid-template-columns: 1fr;
+            }
+
+            /* Asegura que en móvil la imagen siempre quede arriba */
+            .asym-card.reverse .asym-img-container {
+                order: -1;
+            }
+
+            .asym-img-container {
+                height: 220px;
+            }
+
+            .bus-compact .asym-img-container {
+                height: 150px;
+            }
+
+            .asym-body {
+                padding: 20px 18px 24px;
+                align-items: center;
+                text-align: center;
+            }
+
+            .asym-body .btn {
+                width: 100%;
+                max-width: 260px;
+            }
+
+            .rsvp-section {
+                background-attachment: scroll; /* Evita fallos en iOS Safari */
+                padding: 50px 12px;
+            }
+
+            .rsvp-form-card {
+                padding: 24px 18px;
+            }
+
+            .gift-card {
+                padding: 26px 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 14px;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                justify-content: center;
+                padding: 10px 12px;
+                gap: 6px;
+            }
+
+            .nav-logo {
+                font-size: 1.45rem;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 0.7rem;
+                letter-spacing: 0.8px;
+            }
+
+            .hero {
+                padding: 30px 14px 40px;
+            }
+
+            .countdown-container {
+                width: 100%;
+                max-width: 320px;
+                padding: 16px 16px;
+            }
+
+            .calendar-links {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .calendar-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .tabs-nav {
+                gap: 8px;
+            }
+
+            .tab-btn {
+                flex: 1 1 auto;
+                padding: 10px 14px;
+                font-size: 0.72rem;
+            }
+        }
+    </style>
+</head>
+<body class="locked">
+
+    <!-- PORTADA TIPO TRÍPTICO CON PORTADA.PNG -->
+    <div class="triptych-cover" id="triptych-cover">
+        <div class="triptych-panel left"></div>
+        <div class="triptych-panel right"></div>
+        <div class="triptych-content">
+            <p class="intro-subtitle">¡Nos Casamos!</p>
+            <h1 class="intro-names">Alejandro <span>&</span> Andrea</h1>
+            <p class="intro-date">15 de Mayo de 2027 — Valladolid</p>
+            <button type="button" class="intro-btn" id="enter-site-btn">
+                Abrir invitación <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+            </button>
+        </div>
+    </div>
+
+    <nav class="nav-bar">
+        <div class="container nav-container">
+            <a href="#" class="nav-logo">A & A</a>
+            <ul class="nav-links">
+                <li><a href="#programa">Programa</a></li>
+                <li><a href="#recomendaciones">Recomendaciones</a></li>
+                <li><a href="#rsvp">Confirmación</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">¡Nos Casamos!</p>
+            <h1 class="hero-title">Alejandro <span>&</span> Andrea</h1>
+            
+            <div class="couple-photo-wrapper">
+                <img src="novios.png" alt="Alejandro y Andrea">
+            </div>
+
+            <p class="hero-date">15 de Mayo de 2027 — Valladolid</p>
+            
+            <div class="countdown-container">
+                <div class="countdown-days-only">
+                    <div class="number" id="days-count">000</div>
+                    <div class="label">Días</div>
+                </div>
+                
+                <div class="calendar-links">
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+Alejandro+y+Andrea&dates=20270515T103000Z%2F20270515T223000Z&details=%C2%A1Nos+casamos%21+Ceremonia+en+la+Iglesia+de+Santa+Mar%C3%ADa+la+Antigua+a+las+12%3A30+H.&location=Iglesia+de+Santa+Mar%C3%ADa+la+Antigua%2C+Valladolid" target="_blank" rel="noopener noreferrer" class="calendar-btn">
+                        <i data-lucide="calendar"></i> Google Calendar
+                    </a>
+                    <a href="data:text/calendar;charset=utf8,BEGIN%3AVCALENDAR%0AVERSION%3A2.0%0APRODID%3A-//Boda%20Alejandro%20y%20Andrea//ES%0ABEGIN%3AVEVENT%0ASUMMARY%3ABoda%20Alejandro%20y%20Andrea%0ADESCRIPTION%3A%C2%A1Nos+casamos%21+Ceremonia+en+la+Iglesia+de+Santa+Mar%C3%ADa+la+Antigua+a+las+12%3A30+H.%0ALOCATION%3AIglesia%20de+Santa+Mar%C3%ADa+la+Antigua%2C+Valladolid%0ADTSTART%3A20270515T103000Z%0ADTEND%3A20270515T223000Z%0AEND%3AVEVENT%0AEND%3AVCALENDAR" download="Boda_Alejandro_y_Andrea.ics" class="calendar-btn">
+                        <i data-lucide="calendar-plus"></i> Apple / iOS
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN DE PROGRAMA ASIMÉTRICA -->
+    <section id="programa">
+        <div class="container">
+            <div class="section-title">
+                <h2>El Día de Nuestra Boda</h2>
+                <p>Itinerario y Detalles</p>
+            </div>
+
+            <div class="asymmetric-program">
+                
+                <!-- Evento 1: Ceremonia -->
+                <div class="asym-card">
+                    <div class="asym-img-container">
+                        <img src="iglesia.png" class="contain" alt="Iglesia Santa María la Antigua">
+                    </div>
+                    <div class="asym-body">
+                        <div class="asym-time"><i data-lucide="clock"></i> 12:30 H</div>
+                        <h3 class="asym-title">Ceremonia</h3>
+                        <p class="asym-location-name">Iglesia de Santa María la Antigua</p>
+                        <a href="https://maps.google.com/?q=Iglesia+de+Santa+Maria+la+Antigua+Valladolid" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            <i data-lucide="map-pin"></i> Google Maps
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Evento 2: Autobuses de ida -->
+                <div class="asym-card bus-compact">
+                    <div class="asym-img-container">
+                        <img src="bus.png" class="contain" alt="Autobuses de ida">
+                    </div>
+                    <div class="asym-body">
+                        <div class="asym-time"><i data-lucide="clock"></i> 14:00 - 14:15 H</div>
+                        <h3 class="asym-title" style="font-size: 1.45rem;">Autobuses de ida</h3>
+                        <p class="asym-location-name">Desde la Plaza de la Universidad</p>
+                        <a href="https://maps.google.com/?q=Plaza+de+la+Universidad+Valladolid" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 9px 16px; font-size: 0.72rem;">
+                            <i data-lucide="map-pin"></i> Ver Ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Evento 3: Comida y Fiesta -->
+                <div class="asym-card reverse">
+                    <div class="asym-body">
+                        <div class="asym-time"><i data-lucide="clock"></i> 15:00 H</div>
+                        <h3 class="asym-title">Comida y Fiesta</h3>
+                        <p class="asym-location-name">El Lago de Maito</p>
+                        <a href="https://maps.google.com/?q=El+Lago+de+Maito+Valladolid" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            <i data-lucide="map-pin"></i> Google Maps
+                        </a>
+                    </div>
+                    <div class="asym-img-container">
+                        <img src="lago.png" class="cover" alt="El Lago de Maito">
+                    </div>
+                </div>
+
+                <!-- Evento 4: Autobuses de vuelta -->
+                <div class="asym-card bus-compact">
+                    <div class="asym-img-container">
+                        <img src="bus.png" class="contain" alt="Autobuses de vuelta">
+                    </div>
+                    <div class="asym-body">
+                        <div class="asym-time"><i data-lucide="clock"></i> Varios horarios</div>
+                        <h3 class="asym-title" style="font-size: 1.45rem;">Autobuses de vuelta</h3>
+                        <p class="asym-location-name">Desde El Lago de Maito</p>
+                        <a href="https://maps.google.com/?q=El+Lago+de+Maito+Valladolid" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 9px 16px; font-size: 0.72rem;">
+                            <i data-lucide="map-pin"></i> Ver Ubicación
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE RECOMENDACIONES INTERACTIVA CON PESTAÑAS (TABS) -->
+    <section id="recomendaciones" class="recommendations-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Valladolid para Invitados</h2>
+                <p>Alojamientos y Bares Típicos</p>
+            </div>
+
+            <div class="tabs-container">
+                <!-- Botones de Pestañas -->
+                <div class="tabs-nav">
+                    <button type="button" class="tab-btn active" onclick="openTab(event, 'tab-hoteles')">
+                        <i data-lucide="hotel" style="width: 15px; height: 15px;"></i> Hoteles
+                    </button>
+                    <button type="button" class="tab-btn" onclick="openTab(event, 'tab-tapas')">
+                        <i data-lucide="utensils" style="width: 15px; height: 15px;"></i> Bares y Tapeo
+                    </button>
+                </div>
+
+                <!-- Contenido Pestaña 1: Hoteles -->
+                <div id="tab-hoteles" class="tab-content active">
+                    <div class="rec-grid-single">
+                        <div class="rec-item-card featured">
+                            <div>
+                                <div class="rec-item-name" style="font-size: 1.65rem;">Hostal París</div>
+                                <div class="rec-item-desc" style="margin-bottom: 10px;">
+                                    Una opción céntrica, cómoda y muy práctica para disfrutar de vuestra estancia en Valladolid.
+                                </div>
+                                <div class="rec-item-desc" style="font-style: italic; color: var(--primary); font-weight: 500;">
+                                    Al realizar vuestra reserva, por favor indicad que asistís a la boda de Andrea y Alejandro.
+                                </div>
+                            </div>
+                            <a href="https://www.hostalparis.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="margin-top: 6px;">
+                                <i data-lucide="external-link" style="width: 15px; height: 15px;"></i> Ir a la web del Hostal
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido Pestaña 2: Bares y Tapeo -->
+                <div id="tab-tapas" class="tab-content">
+                    <div class="rec-grid-interactive">
+                        <div class="rec-item-card">
+                            <div>
+                                <div class="rec-item-name">Bar La Sepia</div>
+                                <div class="rec-item-desc">Un clásico imprescindible de Valladolid famoso por sus deliciosas raciones de sepia con su salsa inconfundible.</div>
+                            </div>
+                        </div>
+                        <div class="rec-item-card">
+                            <div>
+                                <div class="rec-item-name">El Corcho</div>
+                                <div class="rec-item-desc">El templo castizo de las míticas croquetas y los vinos de la tierra. ¡Imprescindible!</div>
+                            </div>
+                        </div>
+                        <div class="rec-item-card">
+                            <div>
+                                <div class="rec-item-name">La Tasquita</div>
+                                <div class="rec-item-desc">Cercano a la Plaza Mayor, perfecto para disfrutar de raciones caseras y tostadas exquisitas.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Encuesta Directa Integrada (Confirmación) -->
+    <section id="rsvp" class="rsvp-section">
+        <div class="container">
+            <i data-lucide="mail-open" style="width: 42px; height: 42px; margin-bottom: 10px; color: var(--accent);"></i>
+            <h2>Confirmación de Asistencia</h2>
+            <p>Por favor, confirma tu asistencia antes del 15 de abril de 2027 completando esta breve encuesta.</p>
+
+            <div class="rsvp-form-card">
+                <form id="rsvp-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre y Apellidos</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: Maria Garcia" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="asistencia">¿Asistirás a la boda?</label>
+                        <select id="asistencia" name="asistencia" required>
+                            <option value="Sí, ¡allí estaré!">Sí, ¡allí estaré!</option>
+                            <option value="No podré asistir">No podré asistir</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bus">¿Necesitas servicio de autobús?</label>
+                        <select id="bus" name="bus" required>
+                            <option value="Sí, desde la Plaza de la Universidad">Sí, desde la Plaza de la Universidad</option>
+                            <option value="No, iré por mi cuenta">No, iré por mi cuenta</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alergias">Alergias o intolerancias alimentarias</label>
+                        <textarea id="alergias" name="alergias" rows="2" placeholder="Indica si tienes alguna restricción alimentaria..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cancion">¿Qué canción quieres que suene en la boda?</label>
+                        <input type="text" id="cancion" name="cancion" placeholder="Artista y título de la canción...">
+                    </div>
+
+                    <button type="submit" class="btn-gold" id="btn-submit">
+                        <i data-lucide="send" style="width: 16px; height: 16px;"></i> Enviar Respuesta
+                    </button>
+                    <div id="form-status"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE REGALO -->
+    <section id="regalo" class="gift-section">
+        <div class="container">
+            <div class="gift-card">
+                <div class="iban-box" id="iban-container">
+                    <div class="thank-you-text" style="margin-bottom: 10px;">¡Muchas gracias!</div>
+                    <div class="iban-number">ESXX XXXX XXXX XXXX XXXX</div>
+                    
+                    <div class="thank-you-img-wrapper">
+                        <img src="agradecimiento.png" alt="Alejandro y Andrea">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-names">Alejandro & Andrea</div>
+            <p class="footer-date">15.05.2027 — Valladolid</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Apertura del tríptico
+        const triptychCover = document.getElementById('triptych-cover');
+        const enterBtn = document.getElementById('enter-site-btn');
+
+        enterBtn.addEventListener('click', () => {
+            triptychCover.classList.add('opened');
+            document.body.classList.remove('locked');
+        });
+
+        // Función para las pestañas interactivas de Recomendaciones
+        function openTab(evt, tabName) {
+            const tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+            const tabButtons = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+            lucide.createIcons();
+        }
+
+        const targetDate = new Date('2027-05-15T12:30:00+02:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                document.getElementById('days-count').innerText = days;
+            } else {
+                document.getElementById('days-count').innerText = "0";
+            }
+        }
+
+        updateCountdown();
+
+        const form = document.getElementById('rsvp-form');
+        const statusDiv = document.getElementById('form-status');
+        const submitBtn = document.getElementById('btn-submit');
+
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw-HsyXeh-k3Ble2YqB6Q8OGBh97h3VTiVHvrGifgDzyeKRIYf6tcTvrVgaolruQ1tf/exec';
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Enviando...';
+
+            fetch(SCRIPT_URL, { 
+                method: 'POST', 
+                body: new FormData(form)
+            })
+            .then(response => {
+                statusDiv.style.color = '#4A5D4E';
+                statusDiv.innerHTML = '¡Muchas gracias! Tu respuesta se ha guardado correctamente.';
+                form.reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i data-lucide="check" style="width: 16px; height: 16px;"></i> Enviado';
+                lucide.createIcons();
+            })
+            .catch(error => {
+                statusDiv.style.color = '#c0392b';
+                statusDiv.innerText = 'Hubo un error al enviar. Por favor, inténtalo de nuevo.';
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Enviar Respuesta';
+            });
+        });
+    </script>
+</body>
+</html>
